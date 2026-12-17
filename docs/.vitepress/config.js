@@ -1,4 +1,6 @@
 // Em GitHub Pages o site fica em /<repo>/; o workflow informa via BASE_PATH.
+import { sitemap, transformHead, transformPageData } from './seo.js'
+
 const base = process.env.BASE_PATH || '/'
 
 export default {
@@ -7,6 +9,9 @@ export default {
   lang: 'pt-BR',
   base,
   cleanUrls: true,
+  sitemap,
+  transformPageData,
+  transformHead,
   appearance: 'dark',
   lastUpdated: false,
   head: [
