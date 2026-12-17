@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juninmd.github.io/santos-e-beatos/sitemap.xml
