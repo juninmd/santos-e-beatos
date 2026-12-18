@@ -29,7 +29,7 @@
       </div>
       <div class="art">
         <div class="ring" aria-hidden="true"></div>
-        <div class="frame"><SaintPortrait :saint="saint" shape="arch" alt /></div>
+        <div class="frame"><SaintPortrait :saint="saint" shape="arch" alt prioridade /></div>
       </div>
     </div>
     <dl class="ficha">

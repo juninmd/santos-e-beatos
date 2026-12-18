@@ -1,6 +1,6 @@
 <template>
   <div class="portrait" :class="shape" :style="{ background: fundo }">
-    <img v-if="src" :src="src" :alt="alt ? saint.title : ''" loading="lazy" />
+    <img v-if="src" :src="src" :alt="alt ? saint.title : ''" :loading="prioridade ? 'eager' : 'lazy'" :fetchpriority="prioridade ? 'high' : undefined" decoding="async" />
     <span v-else class="mono" aria-hidden="true">{{ letra }}</span>
   </div>
 </template>
@@ -13,7 +13,8 @@ import { resolverImagem, inicial, vitral } from '../utils/saints.js'
 const props = defineProps({
   saint: { type: Object, required: true },
   shape: { type: String, default: 'card' },
-  alt: { type: Boolean, default: false }
+  alt: { type: Boolean, default: false },
+  prioridade: { type: Boolean, default: false }
 })
 
 const src = computed(() => resolverImagem(props.saint.image))

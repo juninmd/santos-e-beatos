@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import SaintHero from '../components/saint/SaintHero.vue'
@@ -34,8 +34,16 @@ const medir = () => {
   const max = document.documentElement.scrollHeight - innerHeight
   progresso.value = max > 0 ? Math.min(1, scrollY / max) : 0
 }
-onMounted(() => addEventListener('scroll', medir, { passive: true }))
-onBeforeUnmount(() => removeEventListener('scroll', medir))
+onMounted(() => {
+  medir()
+  addEventListener('scroll', medir, { passive: true })
+  addEventListener('resize', medir, { passive: true })
+})
+watch(() => page.value.relativePath, () => nextTick(medir))
+onBeforeUnmount(() => {
+  removeEventListener('scroll', medir)
+  removeEventListener('resize', medir)
+})
 </script>
 
 <style scoped>
