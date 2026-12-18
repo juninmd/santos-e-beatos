@@ -35,6 +35,7 @@ for (const p of paginas()) {
   if (!img) reportar(p.id, 'sem imagem')
   else if (/^https?:/.test(img[1])) reportar(p.id, `imagem externa: ${img[1]}`)
   else if (!fs.existsSync(path.join(p.dir, img[1].replace(/^\.\//, '')))) reportar(p.id, `imagem inexistente: ${img[1]}`)
+  else if (!/^(\.\/)?imagens\/[^/]+$/.test(img[1])) reportar(p.id, `imagem fora de imagens/: ${img[1]}`)
 
   for (const campo of CAMPOS) {
     if (!new RegExp(`^- \\*\\*${campo}:\\*\\*\\s*\\S`, 'm').test(src)) reportar(p.id, `sem campo ${campo}`)

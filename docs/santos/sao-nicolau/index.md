@@ -5,7 +5,7 @@ description: Biografia, milagres, curiosidades e mapa de São Nicolau.
 
 # São Nicolau
 
-![São Nicolau](img/portrait.jpg)
+![São Nicolau](imagens/portrait.jpg)
 
 > "O protetor das crianças e dos pobres."
 

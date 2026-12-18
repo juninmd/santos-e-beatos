@@ -23,6 +23,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { data } from '../../saints.data.js'
 import { link, MESES, parseFesta } from '../utils/saints.js'
+import { gerarIcs } from '../utils/ics.js'
 
 const mes = ref(0)
 const hoje = ref(null)
@@ -45,19 +46,23 @@ const dias = computed(() => {
 
 // Gera um .ics com todas as festas, repetindo todo ano, para importar em qualquer agenda.
 function baixarIcs() {
-  const pad = (n) => String(n).padStart(2, '0')
-  const eventos = comFesta.map((s, i) => {
-    const data = `2025${pad(s.festa.month + 1)}${pad(s.festa.day)}`
-    return ['BEGIN:VEVENT', `UID:sb-${i}@santos-e-beatos`, 'DTSTAMP:20250101T000000Z',
-      `DTSTART;VALUE=DATE:${data}`, 'RRULE:FREQ=YEARLY', `SUMMARY:${s.title}`,
-      `URL:${location.origin}${link(s.url)}`, 'END:VEVENT'].join('\r\n')
-  })
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Santos e Beatos//PT', 'X-WR-CALNAME:Santos e Beatos', ...eventos, 'END:VCALENDAR'].join('\r\n')
+  const ics = gerarIcs(
+    comFesta.map((s) => ({
+      title: s.title,
+      month: s.festa.month,
+      day: s.festa.day,
+      url: `${location.origin}${link(s.url)}`
+    }))
+  )
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }))
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
+  a.href = url
   a.download = 'santos-e-beatos.ics'
+  document.body.appendChild(a)
   a.click()
-  URL.revokeObjectURL(a.href)
+  a.remove()
+  // Revogar na hora cancela o download em alguns navegadores.
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 </script>
 
