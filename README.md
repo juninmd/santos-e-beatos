@@ -14,7 +14,7 @@ Site: **[juninmd.github.io/santos-e-beatos](https://juninmd.github.io/santos-e-b
 
 ## O que é
 
-Um acervo em português com **217 santos** e **202 beatos** — 419 verbetes, acompanhados de **551 imagens**. Cada página reúne biografia, datas, festa litúrgica, milagres ou martírio, curiosidades e um mapa dos lugares por onde a pessoa passou.
+Um acervo em português com **217 santos** e **202 beatos** — 419 verbetes, acompanhados de **557 imagens**. Cada página reúne biografia, datas, festa litúrgica, milagres ou martírio, curiosidades e um mapa dos lugares por onde a pessoa passou.
 
 O site é estático, feito com [VitePress](https://vitepress.dev/), e publicado pelo workflow de GitHub Pages a cada push em `master`. O mesmo conteúdo pode ser lido localmente, sem banco de dados e sem backend.
 
@@ -54,7 +54,9 @@ docs/
 scripts/
 ├── verificar-conteudo.mjs          # valida a estrutura de todas as páginas
 ├── gerar-indices.mjs               # regenera sidebar e listas A–Z
-└── gerar-retratos.mjs              # gera cartões SVG para páginas sem imagem
+├── gerar-retratos.mjs              # gera cartões SVG para páginas sem imagem
+├── lib/readme.mjs                  # edita a seção de lista do README
+└── readme.test.mjs                 # testes da edição do README
 ```
 
 Cada entrada é um diretório com `index.md` e uma pasta `imagens/`. Não há CMS: o conteúdo é o próprio Markdown.
@@ -68,10 +70,10 @@ npm ci
 npm run docs:dev      # servidor de desenvolvimento do VitePress
 npm run docs:build    # build estático em docs/.vitepress/dist
 npm run docs:preview  # serve o build local
-npm test              # valida o conteúdo
+npm test              # valida o conteúdo e roda os testes
 ```
 
-`npm test` roda `scripts/verificar-conteudo.mjs`, que falha se uma página não tiver frontmatter com `title` e `description`, H1, citação, `<TextToSpeech />`, imagem local existente, os campos de datas, a seção de milagres ou martírio e um `<MiracleMap>` com pinos válidos. É uma verificação de estrutura, não uma suíte de testes unitários.
+`npm test` roda `scripts/verificar-conteudo.mjs`, que falha se uma página não tiver frontmatter com `title` e `description`, H1, citação, `<TextToSpeech />`, imagem local existente, os campos de datas, a seção de milagres ou martírio e um `<MiracleMap>` com pinos válidos. Em seguida roda `node --test` sobre os testes de unidade em `scripts/*.test.mjs` (edição da lista do README).
 
 ## Como contribuir e corrigir
 
@@ -108,7 +110,7 @@ A lista A–Z não é duplicada neste arquivo. O índice canônico fica no próp
 | `validate.yml` | Validação de pull requests e pushes |
 | `security.yml` | Varredura de segredos com gitleaks |
 | `sast.yml` | Análise estática com Semgrep, em modo informativo |
-| `dependabot-auto-merge.yml` | Merge automático de PRs do Dependabot quando os checks passam |
+| `release-drafter.yml` | Atualiza o rascunho de release conforme PRs abertas e mescladas |
 
 ## Imagens
 

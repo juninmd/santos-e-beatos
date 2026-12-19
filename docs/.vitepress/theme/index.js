@@ -4,9 +4,6 @@ import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue'
 import TextToSpeech from '../components/TextToSpeech.vue'
 import MiracleMap from '../components/MiracleMap.vue'
-import SaintOfTheDay from '../components/SaintOfTheDay.vue'
-import HomePage from '../components/home/HomePage.vue'
-import PageHeader from '../components/PageHeader.vue'
 import './style.css'
 
 // Componentes pesados (grafo, mapa-múndi, catálogo) só carregam nas páginas que os usam.
@@ -21,9 +18,9 @@ export default {
     }
     app.component('TextToSpeech', TextToSpeech)
     app.component('MiracleMap', MiracleMap)
-    app.component('SaintOfTheDay', SaintOfTheDay)
-    app.component('HomePage', HomePage)
-    app.component('PageHeader', PageHeader)
+    app.component('SaintOfTheDay', lazy(() => import('../components/SaintOfTheDay.vue')))
+    app.component('HomePage', lazy(() => import('../components/home/HomePage.vue')))
+    app.component('PageHeader', lazy(() => import('../components/PageHeader.vue')))
     app.component('SaintsGraph', lazy(() => import('../components/SaintsGraph.vue')))
     app.component('SaintsExplorer', lazy(() => import('../components/SaintsExplorer.vue')))
     app.component('FeastCalendar', lazy(() => import('../components/FeastCalendar.vue')))
