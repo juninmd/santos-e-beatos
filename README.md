@@ -102,15 +102,18 @@ A lista A–Z não é duplicada neste arquivo. O índice canônico fica no próp
 - [Lista de santos](https://juninmd.github.io/santos-e-beatos/santos/) — 217 entradas.
 - [Lista de beatos](https://juninmd.github.io/santos-e-beatos/beatos/) — 202 entradas.
 
-## CI e publicação
+## CI, guardrails e publicação
+
+Os guardrails de qualidade e segurança reaproveitam os reusable workflows do [juninmd/base-actions](https://github.com/juninmd/base-actions) referenciados por `@main`. As actions de terceiros usadas no deploy são fixadas por SHA de commit, e os workflows declaram `permissions`, `timeout-minutes` nos jobs com runner e `concurrency` nos fluxos de PR.
 
 | Workflow | O que faz |
 |---|---|
 | `pages.yml` | `npm ci`, `npm test`, build e deploy no GitHub Pages (push em `master`) |
-| `validate.yml` | Validação de pull requests e pushes |
-| `security.yml` | Varredura de segredos com gitleaks |
-| `sast.yml` | Análise estática com Semgrep, em modo informativo |
-| `release-drafter.yml` | Atualiza o rascunho de release conforme PRs abertas e mescladas |
+| `validate.yml` | `reusable-validate.yml`: validação de pull requests e pushes |
+| `security.yml` | `reusable-security-scan.yml`: varredura de segredos no histórico git |
+| `sast.yml` | `reusable-sast.yml`: análise estática com Semgrep, em modo informativo |
+| `comments-scan.yml` | `reusable-comments-scan.yml`: varredura de segredos em issues, PRs, reviews e comentários, disparada por eventos e `workflow_dispatch` (sem cron) |
+| `release-drafter.yml` | `reusable-release-drafter.yml`: atualiza o rascunho de release e aplica labels conforme PRs |
 
 ## Imagens
 
