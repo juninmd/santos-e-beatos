@@ -25,5 +25,6 @@ export default {
     app.component('SaintsExplorer', lazy(() => import('../components/SaintsExplorer.vue')))
     app.component('FeastCalendar', lazy(() => import('../components/FeastCalendar.vue')))
     app.component('WorldMap', lazy(() => import('../components/WorldMap.vue')))
+    app.component('ReadingPath', lazy(() => import('../components/caminho/ReadingPath.vue')))
   }
 }
