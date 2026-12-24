@@ -18,6 +18,7 @@
       </li>
       <li v-if="dias.length && !dias[sel].lista.length" class="vazio">Nenhuma festa no acervo neste dia.</li>
     </ul>
+    <a class="ono" :href="link('/onomastico')">Descobrir o santo do meu dia →</a>
   </aside>
 </template>
 
@@ -66,4 +67,9 @@ h3 { margin: 0; font: 600 28px var(--sb-display); color: var(--sb-text); }
 .ponto.beato { background: var(--sb-accent); }
 .nome { flex: 1; }
 .vazio { color: var(--sb-muted); font: 400 14px var(--sb-ui); padding: 8px 2px; }
+.ono {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px;
+  color: var(--sb-gold); font: 600 14px var(--sb-ui); text-decoration: none;
+}
+.ono:hover { text-decoration: underline; }
 </style>
