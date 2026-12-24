@@ -12,7 +12,7 @@ Static site (VitePress) with biographies, miracles and maps of 419 Catholic sain
 - Dev: `npm run docs:dev`
 - Build: `npm run docs:build` (CI sets `BASE_PATH=/<repo>/`)
 - Preview: `npm run docs:preview`
-- Test: `npm test` (validates every page, then runs `node --test scripts/readme.test.mjs scripts/ics.test.mjs`)
+- Test: `npm test` (validates every page, then runs `node --test scripts/readme.test.mjs scripts/ics.test.mjs scripts/mencoes.test.mjs`)
 - Content check only: `npm run conteudo:verificar`
 - Regenerate: `npm run conteudo:indices` (indexes and sidebar), `npm run conteudo:retratos` (SVG cards)
 - Lint and typecheck: not configured
