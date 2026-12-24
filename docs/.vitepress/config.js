@@ -64,6 +64,7 @@ export default {
       { text: 'Beatos', link: '/beatos/' },
       { text: 'Calendário', link: '/calendario' },
       { text: 'Onomástico', link: '/onomastico' },
+      { text: 'Quiz', link: '/quiz' },
       { text: 'Mapa', link: '/mapa' },
       { text: 'Constelação', link: '/grafo' }
     ],
