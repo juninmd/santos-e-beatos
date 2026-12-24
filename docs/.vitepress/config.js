@@ -59,6 +59,7 @@ export default {
     nav: [
       { text: 'Início', link: '/' },
       { text: 'Explorar', link: '/explorar' },
+      { text: 'Meu caminho', link: '/caminho' },
       { text: 'Santos', link: '/santos/' },
       { text: 'Beatos', link: '/beatos/' },
       { text: 'Calendário', link: '/calendario' },
