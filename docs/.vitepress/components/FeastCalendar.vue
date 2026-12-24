@@ -22,7 +22,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { data } from '../../saints.data.js'
-import { link, MESES, parseFesta } from '../utils/saints.js'
+import { link, MESES, parseFestas } from '../utils/saints.js'
 import { gerarIcs } from '../utils/ics.js'
 
 const mes = ref(0)
@@ -33,7 +33,8 @@ onMounted(() => {
   mes.value = d.getMonth()
 })
 
-const comFesta = data.map((s) => ({ ...s, festa: parseFesta(s.feastDay) })).filter((s) => s.festa)
+// Quem tem duas datas (São José: 19 de março e 1 de maio) entra nas duas.
+const comFesta = data.flatMap((s) => parseFestas(s.feastDay).map((festa) => ({ ...s, festa })))
 
 const dias = computed(() => {
   const total = new Date(2024, mes.value + 1, 0).getDate() // 2024 é bissexto: fevereiro com 29
