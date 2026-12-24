@@ -63,6 +63,7 @@ export default {
       { text: 'Santos', link: '/santos/' },
       { text: 'Beatos', link: '/beatos/' },
       { text: 'Calendário', link: '/calendario' },
+      { text: 'Onomástico', link: '/onomastico' },
       { text: 'Mapa', link: '/mapa' },
       { text: 'Constelação', link: '/grafo' }
     ],
