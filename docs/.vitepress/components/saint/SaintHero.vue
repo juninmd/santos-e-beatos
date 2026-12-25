@@ -45,7 +45,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { useData } from 'vitepress'
 import { data } from '../../../saints.data.js'
-import { link, romano, rotuloTipo, parseFesta } from '../../utils/saints.js'
+import { link, romano, rotuloTipo, festaEm } from '../../utils/saints.js'
 import { narracao, alternarNarracao } from '../../utils/narracao.js'
 import { useFavoritos } from '../../utils/favoritos.js'
 import SaintPortrait from '../SaintPortrait.vue'
@@ -65,8 +65,7 @@ onMounted(() => { const d = new Date(); hoje.value = { day: d.getDate(), month: 
 
 const ficha = computed(() => {
   const s = saint.value
-  const f = parseFesta(s.feastDay)
-  const eHoje = !!(f && hoje.value && f.day === hoje.value.day && f.month === hoje.value.month)
+  const eHoje = !!hoje.value && festaEm([s], hoje.value.day, hoje.value.month).length > 0
   return [
     { rotulo: 'Nascimento', valor: s.birth },
     { rotulo: 'Morte', valor: s.death },
