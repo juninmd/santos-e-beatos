@@ -7,6 +7,7 @@
       <SaintHero v-if="biografia" />
     </template>
     <template #doc-after>
+      <ReadStatus v-if="biografia" />
       <SaintLinks v-if="biografia" />
     </template>
     <template #layout-bottom>
@@ -20,6 +21,7 @@ import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount, defineAsync
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import SaintHero from '../components/saint/SaintHero.vue'
+import ReadStatus from '../components/saint/ReadStatus.vue'
 import MobileTabBar from '../components/MobileTabBar.vue'
 
 // Os laços dependem do grafo inteiro: carregam à parte, só nas biografias.
