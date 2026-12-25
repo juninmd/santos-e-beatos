@@ -1,22 +1,26 @@
 # Santos e Beatos
 
-<p align="center">
-  <img src="docs/readme/hero.png" alt="Banner ilustrativo do Santos e Beatos (mockup com dados fictícios)" width="100%">
-</p>
-
 **Portal de biografias, milagres e mapas de 419 santos e beatos da Igreja Católica — para ler, ouvir e explorar.**
 
 Site: **[juninmd.github.io/santos-e-beatos](https://juninmd.github.io/santos-e-beatos/)**
 
 <p align="center">
-  <img src="docs/prints/home.png" width="720" alt="Captura da página inicial do site Santos e Beatos">
+  <img src="docs/prints/home.png" width="860" alt="Página inicial com o título Vidas que viraram luz, busca, vitral e o santo do dia">
 </p>
 
 ## O que é
 
-Um acervo em português com **217 santos** e **202 beatos** — 419 verbetes, acompanhados de **557 imagens**. Cada página reúne biografia, datas, festa litúrgica, milagres ou martírio, curiosidades e um mapa dos lugares por onde a pessoa passou.
+Um acervo em português com **217 santos** e **202 beatos** — 419 verbetes, acompanhados de **551 imagens**. Cada página reúne biografia, datas, festa litúrgica, milagres ou martírio, curiosidades e um mapa dos lugares por onde a pessoa passou.
 
 O site é estático, feito com [VitePress](https://vitepress.dev/), e publicado pelo workflow de GitHub Pages a cada push em `master`. O mesmo conteúdo pode ser lido localmente, sem banco de dados e sem backend.
+
+## Telas
+
+| Verbete | Explorar |
+| --- | --- |
+| ![Página de Santo Agostinho com retrato, citação e botão de ouvir](docs/prints/santo.png) | ![Acervo com filtros por tipo, tema e século](docs/prints/explorar.png) |
+| **Calendário** | **Constelação** |
+| ![Festas de outubro, com botão para levar à agenda](docs/prints/calendario.png) | ![Grafo com os laços de São Francisco de Assis em destaque](docs/prints/constelacao.png) |
 
 ## Como navegar
 
@@ -28,6 +32,7 @@ O site é estático, feito com [VitePress](https://vitepress.dev/), e publicado 
 | **Santos** e **Beatos** | Listas A–Z completas, com o explorador embutido |
 | **Calendário** | Festas mês a mês, com exportação para a agenda |
 | **Onomástico** | Escolha o dia e o mês do seu aniversário ou nome e veja quem a Igreja celebra, com link compartilhável |
+| **Quiz** | Oito perguntas geradas do acervo, com link próprio para desafiar alguém |
 | **Mapa** | Nascimentos, mortes, milagres e relíquias em um mapa-múndi interativo |
 | **Constelação** | Grafo das citações entre verbetes: cada linha liga quem é citado na biografia de quem |
 
@@ -43,13 +48,13 @@ O mapa de cada página é montado com o componente `MiracleMap` e marcadores de 
 
 ```text
 docs/
-├── index.md, explorar.md, calendario.md, onomastico.md, mapa.md, grafo.md, caminho.md
+├── index.md, explorar.md, calendario.md, onomastico.md, quiz.md, mapa.md, grafo.md, caminho.md
 ├── santos/<slug>/index.md          # 217 verbetes
 ├── santos/<slug>/imagens/          # retratos e obras
 ├── beatos/<slug>/index.md          # 202 verbetes
 ├── beatos/<slug>/imagens/
 ├── .vitepress/config.js            # navegação, busca local e sidebar
-├── .vitepress/components/          # explorador, calendário, mapa, grafo, narração
+├── .vitepress/components/          # explorador, calendário, mapa, grafo, quiz, narração
 ├── saints.data.js                  # carrega e normaliza os verbetes
 ├── relations.data.js               # citações cruzadas para o grafo
 └── mapa.data.js                    # pinos de todos os MiracleMap
@@ -58,7 +63,7 @@ scripts/
 ├── gerar-indices.mjs               # regenera sidebar e listas A–Z
 ├── gerar-retratos.mjs              # gera cartões SVG para páginas sem imagem
 ├── lib/readme.mjs                  # edita a seção de lista do README
-└── readme.test.mjs                 # testes da edição do README
+└── *.test.mjs                      # testes de unidade
 ```
 
 Cada entrada é um diretório com `index.md` e uma pasta `imagens/`. Não há CMS: o conteúdo é o próprio Markdown.
@@ -75,7 +80,7 @@ npm run docs:preview  # serve o build local
 npm test              # valida o conteúdo e roda os testes
 ```
 
-`npm test` roda `scripts/verificar-conteudo.mjs`, que falha se uma página não tiver frontmatter com `title` e `description`, H1, citação, `<TextToSpeech />`, imagem local existente, os campos de datas, a seção de milagres ou martírio e um `<MiracleMap>` com pinos válidos. Em seguida roda `node --test` sobre os testes de unidade em `scripts/*.test.mjs` (edição da lista do README).
+`npm test` roda `scripts/verificar-conteudo.mjs`, que falha se uma página não tiver frontmatter com `title` e `description`, H1, citação, `<TextToSpeech />`, imagem local existente, os campos de datas, a seção de milagres ou martírio e um `<MiracleMap>` com pinos válidos. Em seguida roda `node --test` sobre os testes de unidade em `scripts/*.test.mjs`: lista do README, exportação da agenda, caminho de leitura e quiz.
 
 ## Como contribuir e corrigir
 
@@ -116,18 +121,6 @@ Os guardrails de qualidade e segurança reaproveitam os reusable workflows do [j
 | `sast.yml` | `reusable-sast.yml`: análise estática com Semgrep, em modo informativo |
 | `comments-scan.yml` | `reusable-comments-scan.yml`: varredura de segredos em issues, PRs, reviews e comentários, disparada por eventos e `workflow_dispatch` (sem cron) |
 | `release-drafter.yml` | `reusable-release-drafter.yml`: atualiza o rascunho de release e aplica labels conforme PRs |
-
-## Imagens
-
-> [!NOTE]
-> **Mockups ilustrativos.** As telas abaixo foram geradas em HTML com dados fictícios (Playwright) e não são capturas de uma instalação real.
-
-<p align="center">
-  <img src="docs/readme/profile.png" alt="Perfil de santo — mockup ilustrativo com dados fictícios" width="100%">
-  <br>
-  <sub>Perfil de santo — dados fictícios.</sub>
-</p>
-
 
 ## Licença
 

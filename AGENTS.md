@@ -12,7 +12,7 @@ Static site (VitePress) with biographies, miracles and maps of 419 Catholic sain
 - Dev: `npm run docs:dev`
 - Build: `npm run docs:build` (CI sets `BASE_PATH=/<repo>/`)
 - Preview: `npm run docs:preview`
-- Test: `npm test` (validates every page, then runs `node --test scripts/readme.test.mjs scripts/ics.test.mjs scripts/caminho.test.mjs scripts/quiz.test.mjs scripts/mencoes.test.mjs`)
+- Test: `npm test` (validates every page, then runs every `scripts/*.test.mjs`)
 - Content check only: `npm run conteudo:verificar`
 - Regenerate: `npm run conteudo:indices` (indexes and sidebar), `npm run conteudo:retratos` (SVG cards)
 - Lint and typecheck: not configured
@@ -20,9 +20,9 @@ Static site (VitePress) with biographies, miracles and maps of 419 Catholic sain
 ## Structure
 - `docs/santos/<slug>/index.md` and `docs/beatos/<slug>/index.md`: one entry per person, with `imagens/` beside it
 - `docs/.vitepress/`: `config.js` (navigation, sidebar), `components/`, `theme/` (CSS), `utils/`
-- `docs/*.md` and `docs/*.data.js`: home, explore, calendar, map, graph pages and data loaders
-- `scripts/`: content validator, index and portrait generators, README test
-- `docs/readme/`, `docs/prints/`: README images
+- `docs/*.md` and `docs/*.data.js`: home, explore, calendar, name day, quiz, reading path, map and graph pages, and data loaders
+- `scripts/`: content validator, index and portrait generators, unit tests
+- `docs/prints/`: README screenshots, taken from the real site. `docs/evidence/`: before and after of each change
 - `.github/workflows/`: `pages.yml` (test, build, publish), `validate.yml`, `sast.yml`, `security.yml`
 
 ## Conventions
