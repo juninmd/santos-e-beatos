@@ -1,16 +1,18 @@
 // Narração (Web Speech API) compartilhada entre o botão do topo e o player.
 import { reactive } from 'vue'
+import { dividirFalas } from './falas.js'
 
 export const narracao = reactive({
   falando: false,
   pausado: false,
   velocidade: 1,
   progresso: 0,
-  secao: 'Biografia'
+  secao: 'Biografia',
+  erro: ''
 })
 
 let texto = ''
-let inicio = 0
+let atual = null
 let secoes = []
 
 const VELOCIDADES = [1, 1.25, 1.5, 2, 0.75]
@@ -33,36 +35,56 @@ function coletarTexto() {
   return acumulado
 }
 
-function falar(aPartirDe) {
+function calar() {
+  if (atual) atual.cancelado = true
+  atual = null
   window.speechSynthesis.cancel()
-  if (falar.atual) falar.atual.cancelado = true
-  inicio = aPartirDe
-  const u = new SpeechSynthesisUtterance(texto.slice(aPartirDe))
-  u.lang = 'pt-BR'
-  u.rate = narracao.velocidade
-  u.onboundary = (e) => {
-    const pos = inicio + e.charIndex
-    narracao.progresso = texto.length ? pos / texto.length : 0
-    const atual = [...secoes].reverse().find((s) => s.pos <= pos)
-    if (atual) narracao.secao = atual.nome
-    u.ultimo = pos
+}
+
+function marcarPosicao(pos) {
+  narracao.progresso = texto.length ? pos / texto.length : 0
+  const secao = secoes.findLast((s) => s.pos <= pos)
+  if (secao) narracao.secao = secao.nome
+}
+
+function falar(aPartirDe) {
+  calar()
+  // Uma leitura = uma sequência de falas. cancel() faz o Chrome avisar a fala antiga depois que a nova começou.
+  const leitura = { falas: dividirFalas(texto, aPartirDe), posicao: aPartirDe, cancelado: false }
+  atual = leitura
+  const proxima = (i) => {
+    if (leitura.cancelado) return
+    if (i >= leitura.falas.length) {
+      Object.assign(narracao, { falando: false, progresso: 1 })
+      return
+    }
+    const { inicio, texto: trecho } = leitura.falas[i]
+    const u = new SpeechSynthesisUtterance(trecho)
+    u.lang = 'pt-BR'
+    u.rate = narracao.velocidade
+    // Nem toda voz avisa a cada palavra; o começo de cada fala já move a barra.
+    const avancar = (pos) => {
+      if (leitura.cancelado) return
+      leitura.posicao = pos
+      marcarPosicao(pos)
+    }
+    u.onstart = () => avancar(inicio)
+    u.onboundary = (e) => avancar(inicio + e.charIndex)
+    u.onend = () => proxima(i + 1)
+    u.onerror = () => {
+      if (leitura.cancelado) return
+      Object.assign(narracao, { falando: false, pausado: false, erro: 'A voz do navegador falhou. Tente de novo.' })
+    }
+    leitura.fala = u // sem referência, o Chrome pode descartar a fala antes do onend
+    window.speechSynthesis.speak(u)
   }
-  u.onend = () => {
-    if (u.cancelado) return
-    narracao.falando = false
-    narracao.progresso = 1
-  }
-  // cancel() makes Chrome fire onerror('interrupted') on the old utterance, possibly after its replacement started.
-  u.onerror = () => { if (!u.cancelado) narracao.falando = false }
-  falar.atual = u
-  window.speechSynthesis.speak(u)
-  narracao.falando = true
-  narracao.pausado = false
+  Object.assign(narracao, { falando: true, pausado: false, erro: '' })
+  proxima(0)
 }
 
 export function alternarNarracao() {
   if (!suportado()) {
-    alert('Seu navegador não suporta a síntese de voz.')
+    narracao.erro = 'Este navegador não tem narração por voz.'
     return
   }
   if (narracao.falando && !narracao.pausado) {
@@ -81,15 +103,10 @@ export function alternarNarracao() {
 
 export function trocarVelocidade() {
   narracao.velocidade = VELOCIDADES[(VELOCIDADES.indexOf(narracao.velocidade) + 1) % VELOCIDADES.length]
-  if (narracao.falando && falar.atual) {
-    const pos = falar.atual.ultimo ?? inicio
-    falar.atual.cancelado = true
-    falar(pos)
-  }
+  if (narracao.falando && atual) falar(atual.posicao)
 }
 
 export function pararNarracao() {
-  if (suportado()) window.speechSynthesis.cancel()
-  if (falar.atual) falar.atual.cancelado = true
-  Object.assign(narracao, { falando: false, pausado: false, progresso: 0, secao: 'Biografia' })
+  if (suportado()) calar()
+  Object.assign(narracao, { falando: false, pausado: false, progresso: 0, secao: 'Biografia', erro: '' })
 }
