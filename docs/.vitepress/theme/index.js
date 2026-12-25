@@ -28,5 +28,6 @@ export default {
     app.component('ReadingPath', lazy(() => import('../components/caminho/ReadingPath.vue')))
     app.component('OnomasticoFinder', lazy(() => import('../components/OnomasticoFinder.vue')))
     app.component('QuizLiturgico', lazy(() => import('../components/QuizLiturgico.vue')))
+    app.component('CartaoSanto', lazy(() => import('../components/CartaoSanto.vue')))
   }
 }
