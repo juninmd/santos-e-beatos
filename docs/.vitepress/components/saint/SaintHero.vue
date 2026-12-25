@@ -23,6 +23,10 @@
           <button type="button" class="sb-icon-btn" aria-label="Compartilhar" @click="compartilhar">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
           </button>
+          <a class="sb-btn ghost" :href="link('/cartao') + urlDoSantinho(saint)" aria-label="Criar santinho para compartilhar" title="Criar santinho para compartilhar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="12" cy="10" r="3" /><path d="M7 17c1.5-2.5 8.5-2.5 10 0" /></svg>
+            Santinho
+          </a>
           <ReadingTools />
           <span v-if="copiado" class="toast" role="status">Link copiado</span>
         </div>
@@ -48,6 +52,7 @@ import { data } from '../../../saints.data.js'
 import { link, romano, rotuloTipo, festaEm } from '../../utils/saints.js'
 import { narracao, alternarNarracao } from '../../utils/narracao.js'
 import { useFavoritos } from '../../utils/favoritos.js'
+import { urlDoSantinho } from '../../utils/cartao.js'
 import SaintPortrait from '../SaintPortrait.vue'
 import ReadingTools from './ReadingTools.vue'
 
