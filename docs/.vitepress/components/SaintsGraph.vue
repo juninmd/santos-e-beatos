@@ -20,6 +20,11 @@
           <text :y="raio(n) + 14">{{ n.nome }}</text>
         </g>
       </svg>
+      <div class="zoom" role="group" aria-label="Zoom do grafo">
+        <button type="button" aria-label="Aproximar" @click="zoomNoCentro(1 / 1.4)">+</button>
+        <button type="button" aria-label="Afastar" @click="zoomNoCentro(1.4)">−</button>
+        <button type="button" class="tudo" @click="verTudo">Ver tudo</button>
+      </div>
       <GraphPanel class="lado" :no="noSel" :lista="listaVizinhos" @selecionar="(id) => (sel = id)" />
     </div>
   </div>
@@ -30,7 +35,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vitepress'
 import { data } from '../../relations.data.js'
 import { link, normalizar } from '../utils/saints.js'
-import { calcularLayout, vizinhos, W, H } from './graph/forceLayout.js'
+import { aplicarZoom, calcularLayout, vizinhos, W, H } from './graph/forceLayout.js'
 import GraphPanel from './graph/GraphPanel.vue'
 
 const router = useRouter()
@@ -83,13 +88,10 @@ function onPanMove(ev) {
 }
 function onPanEnd() { panning = false; arrastando = null }
 function onWheel(ev) {
-  const k = ev.deltaY > 0 ? 1.1 : 0.9
-  const p = paraMundo(ev)
-  view.x = p.x - (p.x - view.x) * k
-  view.y = p.y - (p.y - view.y) * k
-  view.w *= k
-  view.h *= k
+  Object.assign(view, aplicarZoom(view, paraMundo(ev), ev.deltaY > 0 ? 1.1 : 0.9))
 }
+const zoomNoCentro = (fator) => Object.assign(view, aplicarZoom(view, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, fator))
+const verTudo = () => Object.assign(view, { x: 0, y: 0, w: W, h: H })
 function clicar(n) {
   if (arrastou) { arrastou = false; return }
   sel.value = sel.value === n.id ? null : n.id
@@ -111,6 +113,14 @@ onMounted(() => Object.assign(pos, calcularLayout(nos, arestas)))
   flex: 999 1 560px; min-width: 0; height: 76vh; border-radius: 28px; border: 1px solid var(--sb-line);
   background: radial-gradient(900px 600px at 40% 50%, #1b1a3f, #07061a 70%); touch-action: none; cursor: grab;
 }
+/* No toque não há roda do mouse: sem estes botões o celular não aproxima. */
+.zoom { position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; }
+.zoom button {
+  min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(233, 196, 106, 0.35);
+  background: rgba(7, 6, 26, 0.82); color: #f6dfa0; font: 600 20px / 1 var(--sb-ui); cursor: pointer;
+}
+.zoom button:hover, .zoom button:focus-visible { border-color: #e9c46a; }
+.zoom .tudo { padding: 0 16px; font-size: 13px; }
 .lado { flex: 1 1 300px; max-height: 76vh; }
 .aresta { stroke: rgba(180, 170, 230, 0.22); stroke-width: 1; transition: stroke 0.3s; }
 .aresta.quente { stroke: #e9c46a; stroke-width: 2; stroke-dasharray: 6 10; animation: fluxo 1.4s linear infinite; }
