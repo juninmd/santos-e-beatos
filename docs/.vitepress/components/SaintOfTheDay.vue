@@ -14,6 +14,9 @@
             <span v-if="saint.feastDay">Festa · {{ saint.feastDay }}</span>
             <span v-if="saint.birth">{{ saint.birth }}</span>
           </div>
+          <div v-if="doDia.length > 1" class="outros" role="group" aria-label="Quem a Igreja celebra hoje">
+            <button v-for="s in doDia" :key="s.url" type="button" :aria-pressed="s === saint" @click="saint = s">{{ s.title }}</button>
+          </div>
           <div class="acoes">
             <a class="sb-btn" :href="link(saint.url)">Ler a história completa</a>
             <a class="sb-btn ghost" :href="link('/calendario')">Calendário</a>
@@ -34,11 +37,11 @@ import SaintPortrait from './SaintPortrait.vue'
 import WeekFeasts from './home/WeekFeasts.vue'
 
 const saint = ref(null)
-const exato = ref(false)
+const doDia = ref([])
 const hoje = ref(null)
 
 const rotulo = computed(() =>
-  exato.value ? `Santo do dia · ${hoje.value.getDate()} de ${MESES[hoje.value.getMonth()]}` : 'Santo em destaque'
+  doDia.value.length ? `${doDia.value.length > 1 ? `${doDia.value.length} celebrados hoje` : 'Santo do dia'} · ${hoje.value.getDate()} de ${MESES[hoje.value.getMonth()]}` : 'Santo em destaque'
 )
 
 // A data depende do visitante: calcula só no navegador.
@@ -46,10 +49,9 @@ onMounted(() => {
   if (!inBrowser) return
   const d = new Date()
   hoje.value = d
-  const doDia = festaEm(data, d.getDate(), d.getMonth())
-  if (doDia.length) {
-    exato.value = true
-    saint.value = doDia[0]
+  doDia.value = festaEm(data, d.getDate(), d.getMonth())
+  if (doDia.value.length) {
+    saint.value = doDia.value[0]
   } else {
     // Sem festa no dia, gira pelo acervo conforme o dia do ano.
     const diaDoAno = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000)
@@ -75,5 +77,13 @@ h2 { margin: 0; font: 600 clamp(36px, 4vw, 52px) / 1 var(--sb-display); color: v
 .quote { margin: 0; font: italic 500 24px / 1.3 var(--sb-display); color: var(--sb-gold); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills span { padding: 6px 12px; border-radius: 999px; background: var(--vp-c-brand-soft); font: 500 13px var(--sb-ui); color: var(--sb-text); }
+/* Dia com várias festas: cada nome troca o destaque. */
+.outros { display: flex; flex-wrap: wrap; gap: 8px; }
+.outros button {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--sb-line); background: transparent;
+  color: var(--sb-text); font: 500 13px var(--sb-ui); cursor: pointer;
+}
+.outros button:hover, .outros button:focus-visible { border-color: var(--sb-gold); }
+.outros button[aria-pressed='true'] { border-color: var(--sb-gold); color: var(--sb-gold); }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 </style>
