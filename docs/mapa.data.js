@@ -1,4 +1,5 @@
 import { createContentLoader } from 'vitepress'
+import { itensDoMapa, lerItens } from './.vitepress/utils/pinos.js'
 
 // Junta os marcadores de <MiracleMap> de todas as páginas para o mapa-múndi.
 // Formato compacto: [lat, lng, tipo, local, índice da página].
@@ -8,11 +9,11 @@ export default createContentLoader(['santos/**/*.md', 'beatos/**/*.md'], {
     const paginas = []
     const pinos = []
     for (const page of rawData) {
-      const mapa = (page.src || '').match(/<MiracleMap :items='([\s\S]*?)' \/>/)
-      if (!mapa) continue
+      const mapa = itensDoMapa(page.src || '')
+      if (mapa === null) continue
       let itens
       try {
-        itens = new Function(`return (${mapa[1]})`)()
+        itens = lerItens(mapa)
       } catch {
         continue
       }

@@ -7,7 +7,7 @@
       </svg>
     </button>
     <div class="info">
-      <p class="titulo">{{ narracao.falando ? `Ouvindo · ${narracao.secao}` : 'Ouvir a narração' }}</p>
+      <p class="titulo" role="status">{{ narracao.erro || (narracao.falando ? `Ouvindo · ${narracao.secao}` : 'Ouvir a narração') }}</p>
       <div class="onda" role="progressbar" aria-label="Progresso da narração" aria-valuemin="0" aria-valuemax="100"
         :aria-valuenow="Math.round(narracao.progresso * 100)">
         <span v-for="i in 32" :key="i" aria-hidden="true" :class="{ lida: i / 32 <= narracao.progresso }"
