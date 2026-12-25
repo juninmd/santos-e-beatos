@@ -24,12 +24,14 @@ O site é estático, feito com [VitePress](https://vitepress.dev/), e publicado 
 |---|---|
 | **Início** | Santo do dia, festas da semana e atalhos para o acervo |
 | **Explorar** | Todos os verbetes, com filtros por tipo, tema e século, e favoritos salvos no navegador |
+| **Meu caminho** | Progresso de leitura salvo no navegador: marque biografias como lidas e acompanhe o percentual do acervo |
 | **Santos** e **Beatos** | Listas A–Z completas, com o explorador embutido |
 | **Calendário** | Festas mês a mês, com exportação para a agenda |
+| **Onomástico** | Escolha o dia e o mês do seu aniversário ou nome e veja quem a Igreja celebra, com link compartilhável |
 | **Mapa** | Nascimentos, mortes, milagres e relíquias em um mapa-múndi interativo |
 | **Constelação** | Grafo das citações entre verbetes: cada linha liga quem é citado na biografia de quem |
 
-A busca é local e a narração em voz alta fica disponível nas páginas dos verbetes. Não há login nem backend: os favoritos ficam no armazenamento local do navegador.
+A busca é local e a narração em voz alta fica disponível nas páginas dos verbetes. Não há login nem backend: os favoritos, o progresso de leitura e as preferências ficam no armazenamento local do navegador.
 
 ## O que há em cada verbete
 
@@ -41,7 +43,7 @@ O mapa de cada página é montado com o componente `MiracleMap` e marcadores de 
 
 ```text
 docs/
-├── index.md, explorar.md, calendario.md, mapa.md, grafo.md
+├── index.md, explorar.md, calendario.md, onomastico.md, mapa.md, grafo.md, caminho.md
 ├── santos/<slug>/index.md          # 217 verbetes
 ├── santos/<slug>/imagens/          # retratos e obras
 ├── beatos/<slug>/index.md          # 202 verbetes
