@@ -1,4 +1,5 @@
 // Em GitHub Pages o site fica em /<repo>/; o workflow informa via BASE_PATH.
+import { aliviarImagens } from './imagens-leves.mjs'
 import { sitemap, transformHead, transformPageData } from './seo.js'
 
 const base = process.env.BASE_PATH || '/'
@@ -12,6 +13,7 @@ export default {
   sitemap,
   transformPageData,
   transformHead,
+  buildEnd: ({ outDir }) => aliviarImagens(outDir),
   appearance: 'dark',
   lastUpdated: false,
   head: [
