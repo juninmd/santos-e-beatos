@@ -22,7 +22,7 @@
 import { reactive, ref, computed, watch, onMounted } from 'vue'
 import { inBrowser } from 'vitepress'
 import { data } from '../../saints.data.js'
-import { romano, normalizar, semTitulo, parseFesta } from '../utils/saints.js'
+import { romano, normalizar, semTitulo, parseFestas } from '../utils/saints.js'
 import { useFavoritos } from '../utils/favoritos.js'
 import ExplorerFilters from './explorer/ExplorerFilters.vue'
 import CenturyBars from './explorer/CenturyBars.vue'
@@ -71,12 +71,13 @@ const baseSemSeculo = computed(() => {
 
 // Dias até a próxima festa, para ordenar por "festa mais próxima".
 const distanciaFesta = (s) => {
-  const fe = parseFesta(s.feastDay)
-  if (!fe) return 999
   const hoje = new Date()
-  const alvo = new Date(hoje.getFullYear(), fe.month, fe.day)
-  if (alvo < new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) alvo.setFullYear(alvo.getFullYear() + 1)
-  return Math.round((alvo - hoje) / 86400000)
+  const dias = parseFestas(s.feastDay).map((fe) => {
+    const alvo = new Date(hoje.getFullYear(), fe.month, fe.day)
+    if (alvo < new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) alvo.setFullYear(alvo.getFullYear() + 1)
+    return Math.round((alvo - hoje) / 86400000)
+  })
+  return Math.min(999, ...dias)
 }
 
 const ORDENS = {
