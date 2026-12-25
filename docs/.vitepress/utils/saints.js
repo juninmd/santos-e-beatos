@@ -1,6 +1,8 @@
 // Utilidades compartilhadas pelos componentes que exibem santos e beatos.
 import { withBase } from 'vitepress'
 
+export { MESES, parseFestas, festaEm } from './festas.js'
+
 // O build renomeia as imagens para /assets com hash; este mapa liga o caminho
 // de origem à URL final. Sem ele, as fotos quebram em produção.
 const imagens = import.meta.glob('../../{santos,beatos}/*/imagens/*.{jpg,jpeg,png,webp,svg,JPG,JPEG,PNG}', {
@@ -17,26 +19,9 @@ export const resolverImagem = (caminho) => {
 
 export const link = (url) => withBase(url)
 
-export const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
-  'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
-
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI',
   'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
 export const romano = (n) => (n ? ROMANOS[n - 1] : '')
-
-// "12 de outubro" → { day: 12, month: 9 }. Aceita observações depois da data.
-export const parseFesta = (texto) => {
-  const m = String(texto || '').toLowerCase().match(/(\d{1,2})º?\s+de\s+([a-zç]+)/)
-  if (!m) return null
-  const month = MESES.indexOf(m[2])
-  return month < 0 ? null : { day: Number(m[1]), month }
-}
-
-export const festaEm = (lista, dia, mes) =>
-  lista.filter((s) => {
-    const f = parseFesta(s.feastDay)
-    return f && f.day === dia && f.month === mes
-  })
 
 // Nome sem tratamento ("Santa Clara de Assis" → "Clara de Assis").
 export const semTitulo = (titulo) =>
