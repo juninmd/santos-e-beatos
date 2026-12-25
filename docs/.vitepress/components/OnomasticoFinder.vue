@@ -50,15 +50,13 @@
 
 <script setup>
 import { data } from '../../saints.data.js'
-import { MESES, parseFesta } from '../utils/saints.js'
+import { MESES, parseFestas } from '../utils/saints.js'
 import { diasNoMes, formatarData } from '../utils/onomastico.js'
 import { useOnomastico } from '../utils/useOnomastico.js'
 import SaintCard from './explorer/SaintCard.vue'
 
-const festas = data.flatMap((santo) => {
-  const festa = parseFesta(santo.feastDay)
-  return festa ? [{ santo, dia: festa.day, mes: festa.month + 1 }] : []
-})
+const festas = data.flatMap((santo) =>
+  parseFestas(santo.feastDay).map((festa) => ({ santo, dia: festa.day, mes: festa.month + 1 })))
 
 const {
   dia, mes, pronto, copiado, santos, proximo, eHoje,
