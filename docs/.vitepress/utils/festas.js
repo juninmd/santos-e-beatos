@@ -13,3 +13,6 @@ export const parseFestas = (texto) =>
 
 export const festaEm = (lista, dia, mes) =>
   lista.filter((s) => parseFestas(s.feastDay).some((f) => f.day === dia && f.month === mes))
+
+// Quem abre o "Santo do dia" quando a data tem mais de uma festa: um por ano, em rodízio.
+export const destaqueDoDia = (celebrados, ano) => celebrados[ano % celebrados.length]

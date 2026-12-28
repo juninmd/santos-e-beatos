@@ -32,7 +32,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { inBrowser } from 'vitepress'
 import { data } from '../../saints.data.js'
-import { link, festaEm, MESES } from '../utils/saints.js'
+import { link, festaEm, destaqueDoDia, MESES } from '../utils/saints.js'
 import SaintPortrait from './SaintPortrait.vue'
 import WeekFeasts from './home/WeekFeasts.vue'
 
@@ -51,7 +51,7 @@ onMounted(() => {
   hoje.value = d
   doDia.value = festaEm(data, d.getDate(), d.getMonth())
   if (doDia.value.length) {
-    saint.value = doDia.value[0]
+    saint.value = destaqueDoDia(doDia.value, d.getFullYear())
   } else {
     // Sem festa no dia, gira pelo acervo conforme o dia do ano.
     const diaDoAno = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000)

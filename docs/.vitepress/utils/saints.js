@@ -1,7 +1,7 @@
 // Utilidades compartilhadas pelos componentes que exibem santos e beatos.
 import { withBase } from 'vitepress'
 
-export { MESES, parseFestas, festaEm } from './festas.js'
+export { MESES, parseFestas, festaEm, destaqueDoDia } from './festas.js'
 
 // O build renomeia as imagens para /assets com hash; este mapa liga o caminho
 // de origem à URL final. Sem ele, as fotos quebram em produção.
