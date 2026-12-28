@@ -11,9 +11,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: release-drafter-${{ github.repository }}-${{ github.ref }}
-  cancel-in-progress: true
+# Sem `concurrency` aqui: o workflow reutilizável já define o mesmo grupo, e
+# dois grupos iguais (este e o dele) se bloqueiam antes de qualquer job começar.
 
 jobs:
   draft:
