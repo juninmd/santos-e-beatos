@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { festaEm, parseFestas } from '../docs/.vitepress/utils/festas.js'
+import { destaqueDoDia, festaEm, parseFestas } from '../docs/.vitepress/utils/festas.js'
 import { escaparIcs, gerarIcs } from '../docs/.vitepress/utils/ics.js'
 
 test('escapa vírgula, ponto e vírgula, barra invertida e quebra de linha', () => {
@@ -56,4 +56,14 @@ test('a segunda festa vira outro evento na agenda, sem mudar o UID da primeira',
   const ics = gerarIcs([{ title: 'São José', month: 2, day: 19, url }, { title: 'São José', month: 4, day: 1, url }])
   assert.deepEqual(ics.match(/^UID:.+$/gm).map((l) => l.trim()),
     ['UID:santos-sao-jose@santos-e-beatos', 'UID:santos-sao-jose-0501@santos-e-beatos'])
+})
+
+test('cada ano destaca outro santo da mesma data, e todos têm a sua vez', () => {
+  assert.deepEqual([2025, 2026, 2027, 2028].map((ano) => destaqueDoDia(['a', 'b', 'c'], ano)), ['a', 'b', 'c', 'a'])
+  assert.equal(destaqueDoDia(['só'], 2026), 'só')
+
+  const dividido = festaEm(acervo, 31, 0)
+  assert.ok(dividido.length > 1)
+  const vistos = new Set(dividido.map((_, i) => destaqueDoDia(dividido, 2026 + i)))
+  assert.equal(vistos.size, dividido.length)
 })
